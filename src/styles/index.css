@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -45,6 +47,14 @@
   html {
     @apply overflow-x-hidden m-0 p-0 scroll-smooth;
   }
+
+  ::-webkit-scrollbar {
+    @apply w-[8px] bg-background bg-opacity-70 hover:transition-all hover:delay-200 hover:ease-in-out;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-lg bg-font hover:transition-all hover:delay-200 hover:ease-in-out before:content-none absolute top-[50%] bottom-[50%] before:w-[100%] before:h-[100%] before:min-h-[44px] before:min-w-[44px] before:translate-x-[50%] before:translate-y-[50%];
+  }
 }
 
 @layer components {
@@ -85,11 +95,4 @@
 }
 
 @layer utilities {
-  ::-webkit-scrollbar {
-    @apply w-[8px] bg-background bg-opacity-70 hover:transition-all hover:delay-200 hover:ease-in-out;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply rounded-lg bg-font hover:transition-all hover:delay-200 hover:ease-in-out before:content-none absolute top-[50%] bottom-[50%] before:w-[100%] before:h-[100%] before:min-h-[44px] before:min-w-[44px] before:translate-x-[50%] before:translate-y-[50%];
-  }
 }

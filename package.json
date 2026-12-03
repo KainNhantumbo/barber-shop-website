@@ -24,8 +24,8 @@
   },
   "keywords": [],
   "engines": {
-    "node": ">=18.17.0",
-    "npm": ">=9.6.7"
+    "node": ">=v26.14.0",
+    "npm": ">=11.21.3"
   },
   "license": "Apache License Version 2.0",
   "repository": "https://github.com/KainNhantumbo/barber-shop-website",
@@ -45,19 +45,18 @@
     "react-spinners": "^0.13.8"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
-    "@vitejs/plugin-react-swc": "^4.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.4.16",
     "eslint": "^8.45.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
-    "postcss": "^8.5.23",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.0.2",
-    "vite": "^8.3.5",
-    "vite-tsconfig-paths": "^4.2.1"
+    "vite": "^8.3.5"
   }
 }
