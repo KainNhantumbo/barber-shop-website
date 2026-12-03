@@ -1,9 +1,57 @@
 @import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Dark mode based on .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* Theme configuration */
+@theme {
+  /* Breakpoints */
+  --breakpoint-mobile: 420px;
+  --breakpoint-mobile-x: 480px;
+
+  /* Typography */
+  --font-sans: Barlow, Roboto, sans-serif;
+  --font-serif: 'Smooch Sans', Roboto, sans-serif;
+
+  /* Colors */
+  --color-error: #fd384f;
+  --color-error-light: #fd384f;
+  --color-error-dark: #fd384f;
+
+  --color-font: #1e1a17;
+  --color-font-light: #1e1a17;
+  --color-font-dark: #c6c5cd;
+
+  --color-black: #101010;
+  --color-black-light: #101010;
+  --color-black-dark: #1b1e20;
+
+  --color-white: #ffffffcc;
+  --color-white-light: #ffffffcc;
+  --color-white-dark: #fcfcfc;
+
+  --color-primary_a: #fe6d2c;
+  --color-primary_a-light: #fe6d2c;
+  --color-primary_a-dark: #fe6d2c;
+
+  --color-primary_b: #fd6c2a;
+  --color-primary_b-light: #fd6c2a;
+  --color-primary_b-dark: #fd6c2a;
+
+  --color-primary_c: #64382b;
+  --color-primary_c-light: #64382b;
+  --color-primary_c-dark: #64382b;
+
+  --color-background: #c3b3a4;
+  --color-background-light: #c3b3a4;
+  --color-background-dark: #1b1b1f;
+
+  --color-foreground: #fff4e6;
+  --color-foreground-light: #fff4e6;
+  --color-foreground-dark: #27282d;
+}
+
+/* Base styles */
 @layer base {
   label {
     @apply select-none;
@@ -14,7 +62,7 @@
   }
 
   h2 {
-    @apply font-medium leading-6 text-xl;
+    @apply text-xl font-medium leading-6;
   }
 
   h3 {
@@ -39,45 +87,50 @@
   }
 
   body {
-    @apply w-[100%] relative font-sans m-0 bg-background dark:bg-background-dark text-font-light selection:bg-primary_c selection:text-white  dark:text-font-dark selection:text-opacity-90 font-normal uppercase;
+    @apply relative m-0 w-full font-sans font-normal uppercase;
+    @apply bg-background text-font-light;
+    @apply dark:bg-background-dark dark:text-font-dark;
+    @apply selection:bg-primary_c selection:text-white/90;
+
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html {
-    @apply overflow-x-hidden m-0 p-0 scroll-smooth;
+    @apply m-0 overflow-x-hidden scroll-smooth p-0;
   }
 
   ::-webkit-scrollbar {
-    @apply w-[8px] bg-background bg-opacity-70 hover:transition-all hover:delay-200 hover:ease-in-out;
+    @apply w-[8px] bg-background/70;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply rounded-lg bg-font hover:transition-all hover:delay-200 hover:ease-in-out before:content-none absolute top-[50%] bottom-[50%] before:w-[100%] before:h-[100%] before:min-h-[44px] before:min-w-[44px] before:translate-x-[50%] before:translate-y-[50%];
+    @apply absolute top-1/2 bottom-1/2 rounded-lg bg-font;
   }
 }
 
+/* Components */
 @layer components {
   .base-image {
-    @apply rounded-[50%] object-cover w-[100%] h-[100%];
+    @apply h-full w-full rounded-[50%] object-cover;
   }
 
   .base-link {
-    @apply hover:text-primary_c text-center sm:text-left dark:hover:text-primary_c-dark transition-colors font-semibold;
+    @apply text-center font-semibold transition-colors hover:text-primary_c dark:hover:text-primary_c-dark sm:text-left;
   }
 
   .base-border {
-    @apply border-dotted border-b-[3px] border-[#ffffff4c];
+    @apply border-b-[3px] border-dotted border-[#ffffff4c];
   }
 
   .base-corner-button {
     all: unset;
-    @apply rounded-lg border-solid border-[1px] border-opacity-30 border-font-light dark:border-font-dark w-fit cursor-pointer place-content-center grid p-1;
+    @apply grid w-fit cursor-pointer place-content-center rounded-lg border border-solid border-font-light/30 p-1 dark:border-font-dark/30;
   }
 
   .base-button-outline {
     all: unset;
-    @apply px-[7px] py-[10px] cursor-pointer whitespace-nowrap text-ellipsis text-font overflow-hidden outline-none;
+    @apply cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap px-[7px] py-[10px] text-font outline-none;
   }
 
   .base-label {
@@ -86,13 +139,15 @@
 
   .base-button {
     all: unset;
-    @apply w-fit cursor-pointer px-2 py-3 rounded-xl bg-primary_c text-white-light dark:text-white-dark whitespace-nowrap text-ellipsis overflow-hidden border-solid border-[1px] border-opacity-80 border-font-light dark:border-font-dark text-center hover:bg-primary_c hover:border-opacity-20 font-semibold hover:text-font-light transition-colors;
+    @apply w-fit cursor-pointer rounded-xl border border-solid border-font-light/80 bg-primary_c px-2 py-3 text-center font-semibold text-white-light transition-colors hover:border-font-light/20 hover:bg-primary_c hover:text-font-light dark:border-font-dark/80 dark:text-white-dark;
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
   }
 
   .inputs {
-    @apply w-[100%] max-w-[200px] mobile:max-w-[260px] sm:max-w-md md:max-w-lg h-fit py-[10px] px-[18px] leading-7 outline-none resize-y rounded-xl bg-background bg-opacity-70 border-solid border-[1px] border-opacity-50 border-font-light dark:border-font-dark text-font-light dark:text-font-dark focus:border-font-light focus:border-opacity-70 focus:transition-shadow focus:shadow-[0_0_20px_rgba(0,0,0,0.1)] placeholder:text-[0.9rem] disabled:bg-foreground-light dark:disabled:bg-foreground-dark disabled:placeholder:text-transparent disabled:border-none;
+    @apply h-fit w-full max-w-[200px] resize-y rounded-xl border border-solid border-font-light/50 bg-background/70 px-[18px] py-[10px] leading-7 text-font-light outline-none;
+    @apply placeholder:text-[0.9rem] focus:border-font-light focus:shadow-[0_0_20px_rgba(0,0,0,0.1)] focus:transition-shadow;
+    @apply disabled:border-none disabled:bg-foreground-light disabled:placeholder:text-transparent;
+    @apply dark:border-font-dark/50 dark:text-font-dark dark:disabled:bg-foreground-dark;
+    @apply mobile:max-w-[260px] sm:max-w-md md:max-w-lg;
   }
-}
-
-@layer utilities {
 }
