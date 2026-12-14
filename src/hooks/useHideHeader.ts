@@ -6,7 +6,10 @@ export const useHideHeader = (breakpoint: number) => {
   const [isBreak, setIsBreak] = useState<boolean>(false);
 
   useEffect((): void => {
-    windowInnerSize.width > breakpoint ? setIsBreak(true) : setIsBreak(false);
+    if (windowInnerSize.width > breakpoint) {
+      setIsBreak(true);
+    }
+    setIsBreak(false);
   }, [windowInnerSize]);
 
   return {
